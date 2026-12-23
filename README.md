@@ -9,7 +9,7 @@
 | `server/grasscutter.jar` | 服务端主程序（Java 21，含本地改动：抽卡分池、成就领奖、观景点交互、去水印、低延迟 KCP 等）——见 Releases 附件 |
 | `server/config.example.json` | 脱敏配置示例（控制台密码 / 密钥 / 服务器地址为占位符，部署前自行修改） |
 | `server/data/gacha/records.html`、`details.html` | 祈愿历史记录 / 概率详情页模板（放进服务端工作目录 `data/gacha/`） |
-| `server/source-overrides/` | 相对上游改过的 8 个 Java 源文件（按包路径放置，供复核） |
+| `server/source-overrides/` | 相对上游改过的 13 个 Java 源文件（按包路径放置，供复核） |
 | `client/Astrolabe.dll` | 客户端补丁（WinHTTP 本地重定向、本机登录公钥、原生 `UID:` 显示，已清理第三方品牌字符串） |
 | `client/install-client.ps1`、`set-portproxy.ps1` | 客户端安装 / 端口转发脚本（Windows PowerShell 管理员） |
 
@@ -41,7 +41,7 @@
 - 观景点（ViewPoint gadget）：补 `GadgetInteractRsp(INTERACT_VIEW)`，可正常交互。
 - 右下角 UID：不再下发改写水印的登录 Lua 壳，显示客户端原生 `UID: <数字>`。
 - 祈愿历史：补齐历史 / 详情页模板，`/gacha` 正常出记录。
-- 延迟：`tickRateMs 50`、`kcpInterval 10`、`loadEntitiesForPlayerRange 120`、KCP ACK 即时发送、G1 低停顿 JVM 参数。
+- 延迟：`tickRateMs 50`、`kcpInterval 10`、`loadEntitiesForPlayerRange 120`、KCP ACK 即时发送、G1 低停顿 JVM 参数；block 脚本改在场景初始化线程预加载（去掉首次进图在 tick 线程卡顿的 50s）、分组查找走 group→block 索引、探索/调查刷怪半径与频率下调、去掉菜单暂停导致的 WARN 噪音。
 - 品牌清理：全部界面 / 配置 / 资源 / 补丁字符串去第三方标识。
 
 ## 许可与致谢
