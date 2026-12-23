@@ -1,0 +1,13 @@
+Teyvat Local Server
+Copyright (C) contributors
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License as published by the Free Software Foundation, either version 3 of
+the License, or (at your option) any later version.
+
+It is based on Grasscutter (https://github.com/Grasscutters/Grasscutter, AGPL-3.0) and its 7.3.0
+community protocol branch; the upstream copyright and license notices continue to apply to the
+derived server code. Local modifications are documented in README.md and source-overrides/.
+
+The client patch in client/Astrolabe.dll is provided for local study of the game protocol only.
+Everything here is a fan-made research project, not affiliated with or endorsed by miHoYo/HoYoverse.
